@@ -157,6 +157,13 @@ var WINTER=[
  ["Honey garlic chicken","Sheet pan kielbasa + potatoes","Baked penne","Chicken + rice casserole","Taco soup","Homemade pizza","Taco bar"]
 ];
 var WINTER_CUTOVER=new Date(2026,10,14); // 6-week winter plan starts Sat Nov 14 2026
+// One-off dated dinners (holidays, a planned week). A swap made in the app still wins.
+var DATED={
+ "2026-12-19":"Chicken quesadillas","2026-12-20":"White chicken chili",
+ "2026-12-21":"Sheet pan kielbasa + potatoes","2026-12-22":"Chicken bacon ranch pasta",
+ "2026-12-23":"Cheeseburger soup","2026-12-24":"Christmas Eve appetizer night",
+ "2026-12-25":"Christmas ham dinner","2026-12-26":"Ham sliders"
+};
 var WINTER_OLD=[
  ["Chicken noodle soup","Spaghetti + meatballs","Chicken pot pie","Grilled burgers","Sausage + peppers","Nuggets + fries + veg","Smoked lasagna"],
  ["Baked pork chops + potatoes","Meatloaf + mashed potatoes","Chicken chow mein","Beef stew","Chicken alfredo","Taco soup","Breakfast for dinner"],
@@ -218,7 +225,7 @@ var G=[
  {id:"gbell",wid:"44390945",n:"Green bell pepper",q:1,p:0.86,s:"Produce",cad:14,trig:["Homemade pizza"]},
  {id:"mush",wid:"10449184",n:"Sliced mushrooms, 8 oz",q:1,p:2,s:"Produce",cad:14,trig:["Homemade pizza"],md:1},
  {id:"carrot",wid:"44391001",n:"Carrot chips, 1 lb",q:1,p:2.07,s:"Produce",cad:21},
- {id:"celery",wid:"51259411",n:"Celery",q:1,p:2.37,s:"Produce",cad:0,trig:["Beef stew","Chicken noodle soup","Chicken pot pie","Cheeseburger soup"]},
+ {id:"celery",wid:"51259411",n:"Celery",q:1,p:2.37,s:"Produce",cad:0,trig:["Beef stew","Chicken noodle soup","Chicken pot pie","Cheeseburger soup","Christmas Eve appetizer night"]},
  {id:"slaw",wid:"16785076",n:"Coleslaw mix, 16 oz",q:1,p:1.97,s:"Produce",cad:0,trig:["Chicken chow mein","Pulled pork sandwiches"]},
  {id:"cil",wid:"160597260",n:"Cilantro bunch",q:1,p:0.93,s:"Produce",cad:0,md:1},
  {id:"salad",wid:"19400285",n:"Romaine salad blend, 18 oz",q:1,p:5.42,s:"Produce",cad:10,md:1},
@@ -242,8 +249,8 @@ var G=[
  {id:"uncr",wid:"10805144",n:"Uncrustables, 10 ct",q:1,p:14.54,s:"Frozen",cad:45,flex:1,bw:"2454559528",bn:"Great Value no-crust PB and jam sandwiches"},
  {id:"shrimp",wid:"44391062",n:"Frozen shrimp, 12 oz",q:1,p:7.42,s:"Frozen",cad:0,trig:["Shrimp + chicken stir fry"]},
  {id:"lasg",wid:"24107864",n:"Frozen lasagna, 90 oz",q:1,p:14.87,s:"Frozen",cad:0,trig:["Smoked lasagna"]},
- {id:"mball",wid:"54479594",n:"Frozen meatballs, 48 oz",q:1,p:11.47,s:"Frozen",cad:0,trig:["Spaghetti + meatballs"]},
- {id:"pstick",wid:"33426037",n:"Chicken potstickers, 46.5 oz",q:1,p:12.46,s:"Frozen",cad:0,trig:["Potstickers + chicken fried rice"]},
+ {id:"mball",wid:"54479594",n:"Frozen meatballs, 48 oz",q:1,p:11.47,s:"Frozen",cad:0,trig:["Spaghetti + meatballs","Christmas Eve appetizer night"]},
+ {id:"pstick",wid:"33426037",n:"Chicken potstickers, 46.5 oz",q:1,p:12.46,s:"Frozen",cad:0,trig:["Potstickers + chicken fried rice","Christmas Eve appetizer night"]},
  {id:"gbread",wid:"10533811",n:"Garlic bread, 16 oz",q:1,p:2.67,s:"Frozen",cad:0,trig:["Spaghetti + meatballs","Smoked lasagna","Zuppa Toscana"]},
  {id:"pasta",wid:"10534084",n:"Penne pasta, 16 oz",q:1,p:1.24,s:"Pantry",cad:21},
  {id:"spag",wid:"10534115",n:"Spaghetti, 16 oz",q:1,p:1.24,s:"Pantry",cad:21},
@@ -296,7 +303,7 @@ var G=[
  {id:"ranch",wid:"22282307",n:"Ranch dressing, 36 oz",q:1,p:3.82,s:"Backstock",cad:30,flex:1},
  {id:"lime",wid:"10449044",n:"Lime juice",q:1,p:1.34,s:"Backstock",cad:60,flex:1},
  {id:"chow",wid:"10292193",n:"Chow mein noodles, 5 oz",q:1,p:1.88,s:"Backstock",cad:0,trig:["Chicken chow mein"]},
- {id:"queso",wid:"24908148",n:"Herdez queso blanco, 15 oz",q:1,p:3.76,s:"Backstock",cad:0,trig:["Baked nachos"]},
+ {id:"queso",wid:"24908148",n:"Herdez queso blanco, 15 oz",q:1,p:3.76,s:"Backstock",cad:0,trig:["Baked nachos","Christmas Eve appetizer night"]},
  {id:"cofc",wid:"10314959",n:"Cream of chicken soup",q:2,p:0.74,s:"Backstock",cad:0,trig:["Chicken + rice casserole"]},
  {id:"jal",wid:"10416458",n:"Jalapenos, jarred 12 oz",q:1,p:1.97,s:"Backstock",cad:45,flex:1},
  {id:"syrup",wid:"10315918",n:"Sugar-free syrup, 24 oz",q:1,p:2.48,s:"Backstock",cad:45,flex:1},
@@ -347,14 +354,26 @@ var G=[
  {id:"rseas",wid:"187211086",n:"Ranch seasoning packet, 1 oz",q:1,p:0.68,s:"Backstock",cad:0,trig:["Chicken bacon ranch pasta"]},
  {id:"worc",wid:"12157940",n:"Worcestershire sauce, 10 oz",q:1,p:1,s:"Backstock",cad:120},
  {id:"onsoup",wid:"10307791",n:"Lipton onion soup mix, 2 ct",q:1,p:2.18,s:"Backstock",cad:0,trig:["French dip sandwiches"]},
- {id:"prov",wid:"10451510",n:"Provolone slices, 8 oz",q:2,p:1.78,s:"Dairy",cad:0,trig:["French dip sandwiches","Philly cheesesteaks"]},
+ {id:"prov",wid:"10451510",n:"Provolone slices, 8 oz",q:2,p:1.78,s:"Dairy",cad:0,trig:["French dip sandwiches","Philly cheesesteaks","Ham sliders"]},
  {id:"pshoul",wid:"706550646",n:"Pork shoulder roast, boneless",q:1,p:24.06,s:"Protein",cad:0,trig:["Pulled pork sandwiches"]},
  {id:"gnb",wid:"10534042",n:"Great northern beans, 15.5 oz",q:3,p:0.92,s:"Pantry",cad:0,trig:["White chicken chili"]},
  {id:"gchile",wid:"10415222",n:"Diced green chiles, 4 oz",q:2,p:0.93,s:"Pantry",cad:0,trig:["White chicken chili"]},
- {id:"ccheese",wid:"10452429",n:"Cream cheese, 8 oz",q:1,p:1.56,s:"Dairy",cad:0,trig:["White chicken chili"]},
+ {id:"ccheese",wid:"10452429",n:"Cream cheese, 8 oz",q:1,p:1.56,s:"Dairy",cad:0,trig:["White chicken chili","Christmas ham dinner"]},
  {id:"phil",wid:"5212491375",n:"Steak-umm sliced steaks, 27 oz",q:1,p:10.84,s:"Frozen",cad:0,trig:["Philly cheesesteaks"],bw:"23810466",bn:"Great Value Philly steak, 14 oz (buy 2)"},
  {id:"bsugar",wid:"10315012",n:"Light brown sugar, 32 oz",q:1,p:2.08,s:"Backstock",cad:120},
- {id:"cstarch",wid:"664106906",n:"Corn starch, 16 oz",q:1,p:1.97,s:"Backstock",cad:180}
+ {id:"cstarch",wid:"664106906",n:"Corn starch, 16 oz",q:1,p:1.97,s:"Backstock",cad:180},
+ {id:"ham",wid:"20512805",n:"Spiral ham, bone-in, 8 to 12 lb (choose about 10 lb)",q:1,p:24.70,s:"Protein",cad:0,trig:["Christmas ham dinner"]},
+ {id:"smokies",wid:"44391041",n:"Lit'l Smokies, 28 oz",q:1,p:7.98,s:"Protein",cad:0,trig:["Christmas Eve appetizer night"]},
+ {id:"ssaus",wid:"10316048",n:"Beef summer sausage, 12 oz",q:1,p:5.98,s:"Protein",cad:0,trig:["Christmas Eve appetizer night"]},
+ {id:"bsaus",wid:"46575468",n:"Pork sausage roll, 16 oz",q:1,p:2.94,s:"Protein",cad:0,trig:["Christmas ham dinner"]},
+ {id:"cblock",wid:"10452385",n:"Sharp cheddar block, 16 oz",q:1,p:3.97,s:"Dairy",cad:0,trig:["Christmas Eve appetizer night"]},
+ {id:"ccheese2",wid:"10452429",n:"Cream cheese, 2nd 8 oz (cinnamon roll icing)",q:1,p:1.56,s:"Dairy",cad:0,trig:["Christmas ham dinner"]},
+ {id:"butter2",wid:"132893363",n:"Butter, extra 16 oz for Christmas",q:1,p:3.06,s:"Dairy",cad:0,trig:["Christmas ham dinner"]},
+ {id:"pot2",wid:"10447837",n:"Russet potatoes, 2nd 5 lb bag",q:1,p:2.84,s:"Produce",cad:0,trig:["Christmas ham dinner"]},
+ {id:"gbean4",wid:"872271913",n:"Green beans, 12 oz, Christmas dinner for 12",q:4,p:1.97,s:"Frozen",cad:0,trig:["Christmas ham dinner"]},
+ {id:"ritz",wid:"34632324",n:"Ritz crackers, 13.7 oz",q:1,p:4.28,s:"Breakfast & Snacks",cad:0,trig:["Christmas Eve appetizer night"]},
+ {id:"hrolls",wid:"10421729",n:"King's Hawaiian rolls, 12 ct",q:2,p:4.48,s:"Bread",cad:0,trig:["Ham sliders"]},
+ {id:"psugar",wid:"10315011",n:"Powdered sugar, 32 oz",q:1,p:2.08,s:"Backstock",cad:0,trig:["Christmas ham dinner"]}
 ];
 var D={
 "Chicken bacon ranch wraps":{db:"Thaw diced chicken",mo:"",st:"5:30 PM",hd:"30 min"},
@@ -407,7 +426,10 @@ var D={
 "Beef + broccoli bowls":{db:"",mo:"",st:"5:25 PM",hd:"30 min"},
 "Cheeseburger soup":{db:"",mo:"",st:"5:15 PM",hd:"20 min + 25 simmer"},
 "Honey garlic chicken":{db:"Thaw chicken thighs if frozen",mo:"Load the crockpot by 11 AM, 6 hr low",st:"Crockpot on by 11 AM",hd:"10 min morning + 20 min at dinner"},
-"Zuppa Toscana":{db:"",mo:"",st:"5:15 PM",hd:"15 min + 25 simmer"}
+"Zuppa Toscana":{db:"",mo:"",st:"5:15 PM",hd:"15 min + 25 simmer"},
+"Christmas Eve appetizer night":{db:"Feed the sourdough starter tonight for the Christmas cinnamon rolls",mo:"Mix the cinnamon roll dough and let it rise all day. Make the Christmas mashed potatoes and refrigerate them.",st:"2:30 PM, smokies in the crockpot",hd:"45 min"},
+"Christmas ham dinner":{db:"Shape the cinnamon rolls and refrigerate them. Wash the crockpot, load the egg casserole, and turn it on low by 11 PM.",mo:"Bake the cinnamon rolls at 375 F. The ham goes in at 10:00 AM for a 12:30 lunch.",st:"10:00 AM, ham in the oven",hd:"45 min + 2 hr oven"},
+"Ham sliders":{db:"",mo:"",st:"5:25 PM",hd:"10 min + 25 bake"}
 };
 var RECIPE={
 "Chicken bacon ranch wraps":{"serves":6,"ing":[{"a":1,"u":"lb","n":"bacon","g":"bacon"},{"a":2,"u":"lb","n":"diced chicken breast","g":"diced"},{"a":1,"u":"tsp","n":"garlic powder","g":"garpow"},{"a":1,"u":"tsp","n":"smoked paprika","g":"paprika"},{"a":0.5,"u":"tsp","n":"salt","g":"salt"},{"a":0.25,"u":"tsp","n":"black pepper","g":"pepper"},{"a":12,"u":"","n":"flour tortillas","g":"ftort"},{"a":6,"u":"cup","n":"romaine salad blend","g":"salad"},{"a":2,"u":"","n":"tomatoes, diced","g":"tom"},{"a":2,"u":"cup","n":"shredded sharp cheddar","g":"ched"},{"a":0.75,"u":"cup","n":"ranch dressing","g":"ranch"}],"steps":["Cook the bacon in a large skillet over medium heat until crisp, about 12 minutes. Drain on a paper towel and crumble. Pour off all but 1 tablespoon of the grease.","Add the diced chicken to the same skillet over medium high heat. Season with garlic powder, smoked paprika, salt, and pepper. Cook 10 to 12 minutes, stirring now and then, until hot through and browned.","Take the pan off the heat and toss the chicken with half the ranch.","Warm the tortillas in the microwave, 6 at a time, about 20 seconds under a damp paper towel.","Set everything out: chicken, bacon, lettuce, tomato, cheddar, and the rest of the ranch. Everyone builds their own wrap."]},
@@ -460,7 +482,12 @@ var RECIPE={
 "Beef + broccoli bowls":{"serves":6,"ing":[{"a":2.5,"u":"cup","n":"rice","g":"rice"},{"a":2,"u":"lb","n":"ground beef","g":"beef"},{"a":0.5,"u":"cup","n":"soy sauce","g":"soy"},{"a":0.33,"u":"cup","n":"brown sugar","g":"bsugar"},{"a":2,"u":"tbsp","n":"corn starch","g":"cstarch"},{"a":1,"u":"tbsp","n":"minced garlic","g":"garlic"},{"a":1,"u":"tsp","n":"ground ginger","g":"ginger"},{"a":6,"u":"cup","n":"broccoli florets","g":"broc"},{"a":1,"u":"tbsp","n":"sesame oil","g":"sesame"},{"a":0.25,"u":"tsp","n":"crushed red pepper","g":"pepflake"}],"steps":["Start the rice.","Whisk the sauce in a bowl: soy sauce, brown sugar, 3/4 cup water, corn starch, garlic, ginger, and crushed red pepper.","Brown the beef in a large skillet, about 8 min, and drain the fat. Microwave the broccoli per the bag.","Whisk the sauce again and pour it over the beef. Simmer 2 to 3 min until thick and glossy.","Stir in the broccoli and sesame oil. Serve over the rice."]},
 "Cheeseburger soup":{"serves":6,"ing":[{"a":1.5,"u":"lb","n":"ground beef","g":"beef"},{"a":4,"u":"tbsp","n":"butter","g":"butter"},{"a":1,"u":"","n":"yellow onion, diced","g":"onion"},{"a":1,"u":"cup","n":"carrot chips, chopped","g":"carrot"},{"a":2,"u":"stalk","n":"celery, diced","g":"celery"},{"a":2,"u":"lb","n":"russet potatoes, cubed","g":"pot"},{"a":4,"u":"cup","n":"chicken broth","g":"cbroth"},{"a":1,"u":"tsp","n":"garlic powder","g":"garpow"},{"a":1,"u":"tsp","n":"salt","g":"salt"},{"a":0.5,"u":"tsp","n":"black pepper","g":"pepper"},{"a":0.25,"u":"cup","n":"flour","g":"flour"},{"a":2,"u":"cup","n":"milk","g":"milk"},{"a":2,"u":"cup","n":"shredded sharp cheddar","g":"ched"},{"a":1,"u":"loaf","n":"wheat bread for toast","g":"bread"}],"steps":["Brown the beef in a big pot, drain, and set it aside.","Melt the butter in the same pot. Cook the onion, carrots, and celery 5 min.","Add the broth, potatoes, garlic powder, salt, and pepper. Simmer 15 min until the potatoes are tender.","Whisk the flour into the milk until smooth. Stir it into the soup and simmer 3 to 5 min until it thickens.","Stir the beef back in and turn the heat to low. Add the cheddar a handful at a time until melted. Do not let it boil after the cheese goes in. Serve with buttered toast."]},
 "Honey garlic chicken":{"serves":6,"ing":[{"a":3,"u":"lb","n":"boneless chicken thighs","g":"thighs"},{"a":0.5,"u":"cup","n":"honey","g":"honey"},{"a":0.5,"u":"cup","n":"soy sauce","g":"soy"},{"a":0.25,"u":"cup","n":"ketchup","g":"ketch"},{"a":1,"u":"tbsp","n":"minced garlic","g":"garlic"},{"a":0.5,"u":"tsp","n":"black pepper","g":"pepper"},{"a":2,"u":"tbsp","n":"corn starch","g":"cstarch"},{"a":2.5,"u":"cup","n":"rice","g":"rice"},{"a":4,"u":"cup","n":"broccoli florets","g":"broc"}],"steps":["Morning: lay the thighs in the crockpot. Whisk the honey, soy sauce, ketchup, garlic, and pepper and pour it over. Cook on low 6 hours.","At dinner: start the rice.","Lift out the chicken and cut it into bite size pieces. Pour the sauce into a saucepan.","Whisk the corn starch with 2 tablespoons water, stir it into the sauce, and simmer 2 to 3 min until thick. Toss the chicken back in the sauce.","Microwave the broccoli per the bag. Serve the chicken and sauce over rice with broccoli."]},
-"Zuppa Toscana":{"serves":6,"ing":[{"a":0.5,"u":"lb","n":"bacon","g":"bacon"},{"a":1,"u":"lb","n":"Italian sausage","g":"isaus"},{"a":1,"u":"","n":"yellow onion, diced","g":"onion"},{"a":1,"u":"tbsp","n":"minced garlic","g":"garlic"},{"a":0.5,"u":"tsp","n":"crushed red pepper","g":"pepflake"},{"a":6,"u":"cup","n":"chicken broth","g":"cbroth"},{"a":2,"u":"lb","n":"russet potatoes, sliced thin","g":"pot"},{"a":1,"u":"cup","n":"heavy cream","g":"hcream"},{"a":4,"u":"cup","n":"spinach","g":"spin"},{"a":0.5,"u":"tsp","n":"salt","g":"salt"},{"a":0.5,"u":"tsp","n":"black pepper","g":"pepper"},{"a":0.5,"u":"cup","n":"parmesan","g":"parm"},{"a":1,"u":"loaf","n":"garlic bread","g":"gbread"}],"steps":["Cook the bacon in a big pot until crisp. Remove, crumble, and leave the grease in the pot.","Brown the sausage in the grease, breaking it up, 6 to 8 min. Spoon off most of the fat.","Add the onion and cook 4 min, then the garlic and crushed red pepper for 1 min.","Add the broth and potatoes. Simmer 15 to 18 min until the potatoes are tender. Bake the garlic bread while it simmers.","Stir in the cream and spinach and cook 2 min until the spinach wilts. Add the salt and pepper. Serve topped with bacon and parmesan, with garlic bread."]}
+"Zuppa Toscana":{"serves":6,"ing":[{"a":0.5,"u":"lb","n":"bacon","g":"bacon"},{"a":1,"u":"lb","n":"Italian sausage","g":"isaus"},{"a":1,"u":"","n":"yellow onion, diced","g":"onion"},{"a":1,"u":"tbsp","n":"minced garlic","g":"garlic"},{"a":0.5,"u":"tsp","n":"crushed red pepper","g":"pepflake"},{"a":6,"u":"cup","n":"chicken broth","g":"cbroth"},{"a":2,"u":"lb","n":"russet potatoes, sliced thin","g":"pot"},{"a":1,"u":"cup","n":"heavy cream","g":"hcream"},{"a":4,"u":"cup","n":"spinach","g":"spin"},{"a":0.5,"u":"tsp","n":"salt","g":"salt"},{"a":0.5,"u":"tsp","n":"black pepper","g":"pepper"},{"a":0.5,"u":"cup","n":"parmesan","g":"parm"},{"a":1,"u":"loaf","n":"garlic bread","g":"gbread"}],"steps":["Cook the bacon in a big pot until crisp. Remove, crumble, and leave the grease in the pot.","Brown the sausage in the grease, breaking it up, 6 to 8 min. Spoon off most of the fat.","Add the onion and cook 4 min, then the garlic and crushed red pepper for 1 min.","Add the broth and potatoes. Simmer 15 to 18 min until the potatoes are tender. Bake the garlic bread while it simmers.","Stir in the cream and spinach and cook 2 min until the spinach wilts. Add the salt and pepper. Serve topped with bacon and parmesan, with garlic bread."]},
+"Christmas Eve appetizer night":{"serves":7,"dflt":7,"ing":[{"a":28,"u":"oz","n":"little smokies","g":"smokies"},{"a":2,"u":"cup","n":"BBQ sauce (1 cup for the smokies, 1 cup for the meatballs)","g":"bbq"},{"a":0.25,"u":"cup","n":"brown sugar","g":"bsugar"},{"a":24,"u":"oz","n":"frozen meatballs (half the bag)","g":"mball"},{"a":0.25,"u":"cup","n":"honey","g":"honey"},{"a":1,"u":"jar","n":"queso","g":"queso"},{"a":1,"u":"can","n":"Rotel, drained","g":"rotel"},{"a":1,"u":"bag","n":"tortilla chips","g":"chips"},{"a":1,"u":"block","n":"sharp cheddar (16 oz), sliced","g":"cblock"},{"a":1,"u":"","n":"summer sausage, sliced","g":"ssaus"},{"a":1,"u":"box","n":"Ritz crackers","g":"ritz"},{"a":2,"u":"cup","n":"carrot chips","g":"carrot"},{"a":4,"u":"stalk","n":"celery, cut in sticks","g":"celery"},{"a":1,"u":"bag","n":"mini cucumbers, sliced","g":"cuke"},{"a":1,"u":"bag","n":"sugar snap peas","g":"snap"},{"a":1,"u":"cup","n":"ranch dressing","g":"ranch"},{"a":23,"u":"oz","n":"chicken potstickers (half the bag)","g":"pstick"},{"a":0.25,"u":"cup","n":"soy sauce for dipping","g":"soy"},{"a":1,"u":"bag","n":"red grapes","g":"grape"}],"steps":["2:30 PM: put the smokies, 1 cup of the BBQ sauce, and the brown sugar in the crockpot. Cook on high 2 hr, then turn it to warm.","Any time in the afternoon: slice the cheddar and summer sausage and set them out with the crackers and grapes. Cut the veggies and put them on a tray with the ranch. Cover both and refrigerate.","4:45 PM: put the frozen meatballs, the other cup of BBQ sauce, and the honey in a pot on the stove. Cover and simmer on low 30 to 40 min, stirring now and then, until hot through.","5:10 PM: pan fry the potstickers per the bag, about 10 min. Serve with the soy sauce.","5:20 PM: warm the queso and Rotel in a small saucepan, or microwave 2 min and stir. Serve with the chips.","Set everything out about 5:30 PM. When the smokies are gone, wash the crockpot. You need it tonight for the egg casserole."]},
+"Christmas ham dinner":{"serves":12,"dflt":12,"also":["Christmas morning egg casserole","Christmas morning cinnamon rolls"],"ing":[{"a":10,"u":"lb","n":"spiral ham, bone-in, with its glaze packet","g":"ham"},{"a":6,"u":"lb","n":"russet potatoes","g":"pot"},{"a":8,"u":"tbsp","n":"butter (potatoes)","g":"butter"},{"a":8,"u":"oz","n":"cream cheese (potatoes)","g":"ccheese"},{"a":1,"u":"cup","n":"sour cream","g":"sour"},{"a":1,"u":"cup","n":"milk","g":"milk"},{"a":2.5,"u":"tsp","n":"salt (2 for the potatoes, 1/2 for the beans)","g":"salt"},{"a":0.5,"u":"tsp","n":"black pepper","g":"pepper"},{"a":48,"u":"oz","n":"frozen green beans (4 bags)","g":"gbean4"},{"a":8,"u":"slice","n":"bacon","g":"bacon"},{"a":1,"u":"","n":"yellow onion, diced","g":"onion"},{"a":1,"u":"tbsp","n":"minced garlic","g":"garlic"}],"steps":["Thursday: peel and cube the potatoes. Boil in salted water 15 to 20 min until very tender. Drain and mash with the butter, cream cheese, sour cream, milk, 2 tsp of the salt, and the pepper. Cool, cover, and refrigerate.","Christmas morning, 9:45 AM: heat the oven to 325 F. Set the ham cut side down in a roasting pan, add 1/2 cup water, and cover tightly with foil.","10:00 AM: ham in the oven. It is already cooked, so it only needs to warm through. Plan on 12 min per lb, about 2 hr for a 10 lb ham, until it reads 140 F in the thickest part.","10:15 AM: wash the crockpot from breakfast and butter it. Add the mashed potatoes and heat on low about 2 hr, stirring a couple of times. Add a splash of milk if they look stiff.","11:45 AM: brush the glaze over the ham and bake uncovered 15 min. Take it out and let it rest 15 min.","While the ham rests, cook the bacon in a large skillet until crisp. Crumble it and leave 2 tablespoons of grease in the pan. Cook the onion 5 min, then the garlic 1 min. Add the frozen green beans, cover, and cook 8 to 10 min, stirring. Season with the last 1/2 tsp salt and stir the bacon back in.","Lunch at 12:30. Save the ham bone for soup and about 1.5 lb of ham for Saturday's sliders."]},
+"Christmas morning egg casserole":{"serves":8,"dflt":8,"ing":[{"a":1,"u":"lb","n":"pork breakfast sausage","g":"bsaus"},{"a":28,"u":"oz","n":"hash browns O'Brien (1 bag), still frozen","g":"hash"},{"a":3,"u":"cup","n":"shredded sharp cheddar","g":"ched"},{"a":12,"u":"","n":"eggs","g":"eggs"},{"a":1,"u":"cup","n":"milk","g":"milk"},{"a":1,"u":"tsp","n":"salt","g":"salt"},{"a":0.5,"u":"tsp","n":"black pepper","g":"pepper"},{"a":0.5,"u":"tsp","n":"garlic powder","g":"garpow"},{"a":1,"u":"tbsp","n":"butter, for the crockpot","g":"butter"}],"steps":["Christmas Eve, any time: brown the sausage, drain it, and refrigerate.","Christmas Eve, about 10:45 PM: butter the crockpot well. Layer half the hash browns, half the sausage, and 1 cup of the cheese. Repeat with the rest of the hash browns and sausage and another cup of cheese.","Whisk the eggs, milk, salt, pepper, and garlic powder. Pour it evenly over the layers and top with the last cup of cheese.","Cover and cook on low 7 to 8 hr, until the eggs are set in the middle. On at 11 PM means breakfast at 7 AM."]},
+"Christmas morning cinnamon rolls":{"serves":12,"dflt":12,"ing":[{"a":0.5,"u":"cup","n":"active sourdough starter","g":"bflour"},{"a":0.75,"u":"cup","n":"warm milk (dough)","g":"milk"},{"a":1,"u":"","n":"egg","g":"eggs"},{"a":0.25,"u":"cup","n":"honey","g":"honey"},{"a":4,"u":"tbsp","n":"butter, melted (dough)","g":"butter"},{"a":3.25,"u":"cup","n":"bread flour","g":"bflour"},{"a":1,"u":"tsp","n":"salt","g":"salt"},{"a":6,"u":"tbsp","n":"butter, softened (filling)","g":"butter"},{"a":0.75,"u":"cup","n":"brown sugar","g":"bsugar"},{"a":1.5,"u":"tbsp","n":"cinnamon","g":"cinnamon"},{"a":4,"u":"oz","n":"cream cheese, softened (icing)","g":"ccheese2"},{"a":2,"u":"tbsp","n":"butter, softened (icing)","g":"butter"},{"a":1,"u":"cup","n":"powdered sugar","g":"psugar"},{"a":2,"u":"tbsp","n":"milk (icing)","g":"milk"}],"steps":["Wednesday night: feed the sourdough starter.","Thursday morning: whisk the starter, warm milk, egg, honey, and melted butter. Add the flour and salt and knead 8 to 10 min until smooth. Cover and let it rise on the counter until puffy and nearly doubled, 6 to 8 hr.","Thursday evening: roll the dough into a 12 by 18 inch rectangle. Spread with the softened butter, then sprinkle on the brown sugar and cinnamon. Roll it up from the long side and cut into 12 rolls.","Set the rolls in a buttered 9 by 13 pan, cover tightly, and refrigerate overnight.","Christmas morning: set the pan on the counter while the oven heats to 375 F, about 45 min. Bake 25 to 30 min until golden.","Beat the cream cheese, butter, powdered sugar, and milk until smooth. Spread it over the warm rolls."]},
+"Ham sliders":{"serves":6,"ing":[{"a":2,"u":"pack","n":"Hawaiian rolls (12 ct)","g":"hrolls"},{"a":1.5,"u":"lb","n":"leftover Christmas ham","g":"ham"},{"a":2,"u":"pack","n":"provolone slices (8 oz)","g":"prov"},{"a":6,"u":"tbsp","n":"butter","g":"butter"},{"a":1,"u":"tbsp","n":"Worcestershire sauce","g":"worc"},{"a":1,"u":"tsp","n":"onion powder","g":"onionpow"},{"a":1,"u":"tbsp","n":"brown sugar","g":"bsugar"},{"a":2,"u":"cup","n":"carrot chips","g":"carrot"},{"a":0.5,"u":"cup","n":"ranch dressing","g":"ranch"}],"steps":["Heat the oven to 350 F. Without pulling the rolls apart, slice each pack in half through the middle so you have one big top and one big bottom.","Set the bottoms in a 9 by 13 pan or on a sheet pan. Layer on the ham and provolone and put the tops back on.","Melt the butter and stir in the Worcestershire, onion powder, and brown sugar. Brush it all over the tops.","Cover with foil and bake 15 min. Uncover and bake 5 to 10 min more until the tops are golden and the cheese is melted.","Cut apart and serve with the leftover Christmas sides and the carrots and ranch."]}
 };
 var STRETCH={
 "Chicken bacon ranch wraps":{how:"Put out more lettuce and tomato, add a can of black beans to the chicken, and serve chips and salsa on the side. Tortillas stretch easily.",need:"Tortillas, chips and salsa, extra lettuce"},
@@ -513,7 +540,10 @@ var STRETCH={
 "Beef + broccoli bowls":{how:"Make extra rice and a second bag of broccoli. A fried egg on each bowl stretches the protein.",need:"Rice, broccoli, eggs"},
 "Cheeseburger soup":{how:"Add two more potatoes and a cup of milk. Serve with grilled cheese or extra toast.",need:"Potatoes, milk, bread"},
 "Honey garlic chicken":{how:"Add a bag of diced chicken to the crockpot and make extra rice.",need:"Diced chicken, rice"},
-"Zuppa Toscana":{how:"Add more potatoes and another carton of broth. Bake a second loaf of garlic bread.",need:"Potatoes, broth, garlic bread"}
+"Zuppa Toscana":{how:"Add more potatoes and another carton of broth. Bake a second loaf of garlic bread.",need:"Potatoes, broth, garlic bread"},
+"Christmas Eve appetizer night":{how:"Cook the whole bag of meatballs and the whole bag of potstickers, and open a second box of crackers.",need:"Meatballs, potstickers, crackers"},
+"Christmas ham dinner":{how:"A 10 lb ham feeds 12 with leftovers. For each extra person add 3/4 lb of ham and 1/2 lb of potatoes, and ask a guest for one more side.",need:"Ham, potatoes"},
+"Ham sliders":{how:"Add a third pack of rolls and stretch the ham with more cheese. Put out chips with the leftover sides.",need:"Rolls, provolone, chips"}
 };
 var CILANTRO=["Chicken fajitas", "Chicken enchiladas", "Taco bar", "Baked nachos", "Chicken tortilla soup", "Taco soup", "Chicken quesadillas"];
 var FUN={5:1,6:1};
@@ -534,7 +564,7 @@ function fromIso(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
 function dbet(a,b){return Math.round((strip(b)-strip(a))/86400000);}
 function seasonOf(d){var k=d.getMonth()*100+d.getDate();if(k>=501&&k<=814)return "summer";if(k>=815&&k<=1013)return "fall";if(k>=1014||k<=219)return "winter";return "spring";}
 function planFor(d){var s=seasonOf(d);if(s==="winter"&&strip(d)<WINTER_CUTOVER)return WINTER_OLD;return s==="fall"?FALL:s==="winter"?WINTER:s==="spring"?SPRING:SUMMER;}
-function baseMeal(d){var P=planFor(d),n=P.length*7;var i=dbet(ANCHOR,d);var m=((i%n)+n)%n;return P[Math.floor(m/7)][m%7];}
+function baseMeal(d){var dk=iso(d);if(DATED[dk])return DATED[dk];var P=planFor(d),n=P.length*7;var i=dbet(ANCHOR,d);var m=((i%n)+n)%n;return P[Math.floor(m/7)][m%7];}
 function mealFor(d){var k=iso(d);if(swaps[k])return swaps[k];return baseMeal(d);}
 var DAYN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 var DAYA=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
@@ -641,7 +671,7 @@ var RB_STATE={};
 function recipeBlock(meal,openLabel){
  var rx=RECIPE[meal];
  if(!rx)return null;
- var rk=meal+"|"+(openLabel||"Recipe"),rs0=RB_STATE[rk]||(RB_STATE[rk]={open:false,servings:6,indoor:false});
+ var rk=meal+"|"+(openLabel||"Recipe"),rs0=RB_STATE[rk]||(RB_STATE[rk]={open:false,servings:rx.dflt||6,indoor:false});
  var servings=rs0.servings;
  var det=document.createElement("details");det.className="intro";det.style.marginTop="12px";
  var sm=document.createElement("summary");
@@ -668,10 +698,11 @@ function recipeBlock(meal,openLabel){
   minus.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();if(servings>2){servings-=1;draw();}});
   plus.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();if(servings<20){servings+=1;draw();}});
   sv.appendChild(minus);sv.appendChild(cnt);sv.appendChild(plus);
-  if(servings!==6){
+  var base=rx.dflt||6;
+  if(servings!==base){
    var rs=document.createElement("span");rs.style.cssText="font-size:12px;color:var(--terra);cursor:pointer;text-decoration:underline;";
-   rs.textContent="reset to 6";
-   rs.addEventListener("click",function(e){e.stopPropagation();servings=6;draw();});
+   rs.textContent="reset to "+base;
+   rs.addEventListener("click",function(e){e.stopPropagation();servings=base;draw();});
    sv.appendChild(rs);
   }
   body.appendChild(sv);
@@ -706,7 +737,7 @@ function recipeBlock(meal,openLabel){
    rx.indoor.forEach(function(s){var li=document.createElement("li");li.textContent=s;li.style.marginBottom="8px";iol.appendChild(li);});
    ins.appendChild(iol);ins.open=rs0.indoor;ins.addEventListener("toggle",function(){rs0.indoor=ins.open;});body.appendChild(ins);
   }
-  if(servings>6){
+  if(servings>base){
    var st=STRETCH[meal];
    if(st){
     var sn=document.createElement("div");sn.className="noteline warn";sn.style.marginTop="14px";
@@ -716,6 +747,7 @@ function recipeBlock(meal,openLabel){
   }
  }
  draw();
+ if(rx.also)rx.also.forEach(function(a){var nb=recipeBlock(a,a);if(nb){nb.style.margin="0 12px 12px";det.appendChild(nb);}});
  return det;
 }
 
@@ -1346,7 +1378,8 @@ function dueInfo(it,sd){
  if(d>=it.cad)return {due:true,txt:d+" days since last"};
  return {due:false,txt:""};
 }
-function recipeNeeds(uniq){var s={};uniq.forEach(function(m){var r=RECIPE[m];if(!r||!r.ing)return;r.ing.forEach(function(i){s[i.g]=1;});});return s;}
+function ingsOf(m){var r=RECIPE[m];if(!r||!r.ing)return [];var o=r.ing.slice();(r.also||[]).forEach(function(a){var x=RECIPE[a];if(x&&x.ing)o=o.concat(x.ing);});return o;}
+function recipeNeeds(uniq){var s={};uniq.forEach(function(m){ingsOf(m).forEach(function(i){s[i.g]=1;});});return s;}
 function buildList(sd,days){
  var meals=[],uniq=[];
  for(var i=0;i<days;i++){var d=new Date(sd);d.setDate(d.getDate()+i);var m=mealFor(d);meals.push(m);if(uniq.indexOf(m)<0)uniq.push(m);}
@@ -1381,7 +1414,7 @@ function buildList(sd,days){
  out.forEach(function(x){ if(x.need===undefined) x.need=!!(need[x.it.id]||x.it.trig); });
  // name the meals each recipe item is for, in the order they come up
  var usedBy={};
- uniq.forEach(function(m){var rr=RECIPE[m];if(!rr||!rr.ing)return;rr.ing.forEach(function(i){var u=usedBy[i.g]=usedBy[i.g]||[];if(u.indexOf(m)<0)u.push(m);});});
+ uniq.forEach(function(m){ingsOf(m).forEach(function(i){var u=usedBy[i.g]=usedBy[i.g]||[];if(u.indexOf(m)<0)u.push(m);});});
  out.forEach(function(x){
   if(!x.need||!G.some(function(g){return g.id===x.it.id;}))return;
   var ms=(usedBy[x.it.id]||[]).slice();
